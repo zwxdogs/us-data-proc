@@ -1,6 +1,6 @@
 ---
 name: us-data-proc
-description: 用统一的可复现目录框架（config、data、figures、scripts、README 与 scratch）组织单次及多轮科研数据处理。
+description: 用统一的可复现目录框架（config、data、figures、report、scripts、README 与 scratch）组织单次及多轮科研数据处理。
 disable-model-invocation: true
 ---
 
@@ -25,13 +25,14 @@ disable-model-invocation: true
 
 ### 2. 初始化结果目录
 
-在 `<result_root>/` 下建立固定五件套，原始数据原地只读：
+在 `<result_root>/` 下建立固定目录骨架，原始数据原地只读：
 
 ```text
 <result_root>/
 ├── config/      # 冻结的运行参数与配置文件
 ├── data/        # 按产物类型建子目录（如 profiles/、fields/）
 ├── figures/     # 成品图，文件名标明内容与分辨率/版本
+├── report/      # Agent 对数据的分析报告与结论
 ├── scripts/     # 处理、导出、绘图、核对脚本
 └── README.md    # 现状索引、口径说明与复现命令
 ```
@@ -54,7 +55,7 @@ disable-model-invocation: true
 
 ## 产物与脚本规则
 
-- **产物落位**：配置进 `config/`，派生数据进 `data/<类别>/`，成品图进 `figures/`，正式脚本进 `scripts/`，试错文件进 `scratch/`。原始数据目录保持只读，所有新文件写入 `<result_root>/`。
+- **产物落位**：配置进 `config/`，派生数据进 `data/<类别>/`，成品图进 `figures/`，分析报告进 `report/`，正式脚本进 `scripts/`，试错文件进 `scratch/`。原始数据目录保持只读，所有新文件写入 `<result_root>/`。
 - **脚本自包含**：绘图与二次导出脚本只读取 `<result_root>/data/` 和 `<result_root>/config/`，使用基于 `<result_root>` 的相对路径。
 - **表格格式**：二维表格、剖面和汇总指标首选 `.csv`（使用带 BOM 的 UTF-8 编码，方便 Excel 与 MATLAB 直接打开）。高维场或大体积数组存结构化格式（`.h5`、`.npz`、`.json` 等），关键结果同步导 `.csv`。
 - **绘图工具与协同**：默认使用 `matplotlib` 出图；若用户指定其他绘图工具，或同时调用其他绘图 skill（如 `nature-figures`），绘图风格与实现按其执行，产出的图表与脚本仍归入 `<result_root>/figures/` 和 `<result_root>/scripts/`。
@@ -64,7 +65,7 @@ disable-model-invocation: true
 
 - **不存原始副本**：原始数据原地读取，只将小体量切片或试错脚本放入 `scratch/`。
 - **大产物原地覆盖**：调参试错生成的较大临时二进制文件，在下一轮试错时覆盖或对比完即删，避免按时间戳堆积。
-- **晋级即删**：探索产物确认保留并迁入 `config/`、`data/`、`figures/` 或 `scripts/` 后，立即删除 `scratch/` 中的对应副本。
+- **晋级即删**：探索产物确认保留并迁入 `config/`、`data/`、`figures/`、`report/` 或 `scripts/` 后，立即删除 `scratch/` 中的对应副本。
 - **收尾确认清理**：用户准备结束本阶段任务时，主动列出 `scratch/` 的文件清单和总占用空间，经用户确认后清空；清空后若目录为空则一并删除。
 
 ## `README.md` 现状索引规范
@@ -72,12 +73,12 @@ disable-model-invocation: true
 `README.md` 是整套结果的**现状索引**，严格遵守以下边界：
 
 - **只留现状**：每次变更按磁盘实际状态原地覆写，不留历史记录、迭代过程或修改日志。
-- **只述作用**：仅说明文件夹与文件的职责及生成关系，不写任何图表结论、趋势分析或现象解读。
+- **只述作用**：仅说明文件夹与文件的职责及生成关系；图表结论、趋势分析与现象解读统一写入 `report/`，不放进 `README.md`。
 - **只写索引与口径**：具体参数值、指标数值与数据样例全部留在 `config/` 和 `data/` 源文件内，正文不包含任何实际数据。
 
 正文仅包含以下四部分，并与磁盘正式文件完全一致：
 
-1. **目录与文件作用**：仅列当前正式目录与文件（不含 `scratch/`），逐项说明文件夹与文件的用途（数据文件写字段含义，图表写绘制对象与来源脚本）。
+1. **目录与文件作用**：仅列当前正式目录与文件（不含 `scratch/`），逐项说明文件夹与文件的用途（数据文件写字段含义，图表写绘制对象与来源脚本，报告写分析主题）。
 2. **运行环境与数据源**：写明原始数据路径、解释器或软件版本，以及 `config/` 下各配置文件的用途。
 3. **计算口径**：写明坐标换算、归一化公式、统计定义（如时空平均顺序）与边界/滤波等方法约定。
 4. **复现命令**：给出按顺序执行的逐行命令，直接运行即可重算数据或重绘成品图。
