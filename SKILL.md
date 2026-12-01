@@ -32,7 +32,7 @@ disable-model-invocation: true
 ├── config/      # 冻结的运行参数与配置文件
 ├── data/        # 按产物类型建子目录（如 profiles/、fields/）
 ├── figures/     # 成品图，文件名标明内容与分辨率/版本
-├── report/      # Agent 对数据的分析报告与结论
+├── report/      # Agent 对数据的分析报告、结论与处理依据（proc_reason.md）
 ├── scripts/     # 处理、导出、绘图、核对脚本
 └── README.md    # 现状索引、口径说明与复现命令
 ```
@@ -49,6 +49,7 @@ disable-model-invocation: true
 
 - 新增或改动的正式文件已归入对应子目录，且脚本可从本目录自包含复现。
 - 关键汇总数据已通过独立脚本从上游数据重算核对。
+- 本轮新增或调整的数据处理方法与特殊处理，均已同步记录至 `report/proc_reason.md`。
 - `README.md` 已按下方《`README.md` 现状索引规范》原地覆写，与当前磁盘正式文件完全一致。
 
 ---
@@ -60,6 +61,7 @@ disable-model-invocation: true
 - **表格格式**：二维表格、剖面和汇总指标首选 `.csv`（使用带 BOM 的 UTF-8 编码，方便 Excel 与 MATLAB 直接打开）。高维场或大体积数组存结构化格式（`.h5`、`.npz`、`.json` 等），关键结果同步导 `.csv`。
 - **绘图工具与协同**：默认使用 `matplotlib` 出图；若用户指定其他绘图工具，或同时调用其他绘图 skill（如 `nature-figures`），绘图风格与实现按其执行，产出的图表与脚本仍归入 `<result_root>/figures/` 和 `<result_root>/scripts/`。
 - **独立溯源核对**：导出汇总表或指标后，用脚本从原始或上游数据重算核对并报告误差（如最大绝对差），确认一致再交付。
+- **处理依据留档**：凡涉及数据处理方法或特殊处理（如滤波、插值、截断、去噪、归一化、异常值或边界处理），均写入 `report/proc_reason.md`，逐项说明**处理方法**、**采用原因**、**物理意义**与**文献支撑**（有出处则附文献，属工程或经验约定则如实标明，不杜撰引用）。
 
 ## `scratch/` 临时目录清理规则
 
